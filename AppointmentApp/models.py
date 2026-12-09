@@ -6,7 +6,7 @@ from django.utils import timezone
 
 class Appointment(models.Model):
     class Status(models.TextChoices):
-        PENDING = "PENDING", "En attente"  # pour base , pour utilisateur
+        PENDING = "PENDING", "En attente"  
         CONFIRMED = "CONFIRMED", "Confirmé"
         CANCELLED = "CANCELLED", "Annulé"
 
@@ -46,8 +46,7 @@ class Appointment(models.Model):
         super().clean()
         if not self.appointment_date:
             return
-        # Contrôle seulement à la création ou si la date change :
-        # un rendez-vous passé reste modifiable (ex. ajout de l'ordonnance)
+        
         if self.pk:
             old = (Appointment.objects.filter(pk=self.pk)
                    .values_list('appointment_date', flat=True).first())
@@ -60,4 +59,4 @@ class Appointment(models.Model):
 
     def __str__(self):
         date = timezone.localtime(self.appointment_date).strftime('%d/%m/%Y %H:%M')
-        return f"{self.patient} — {self.doctor} — {date}"
+        return f"{self.patient} - {self.doctor} - {date}"
